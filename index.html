@@ -16,16 +16,18 @@
       --border: #2a3444;
       --danger: #e76f51;
       --ok: #52b788;
+      --mat: rgba(232, 238, 245, 0.22);
     }
     [data-theme="light"] {
       --bg: #f6f3ee;
       --card: #ffffff;
       --card-2: #efe9e0;
-      --text: #1f242c;
+      --text: #1b1f26;
       --muted: #5c6573;
       --accent: #b87414;
       --accent-2: #1d6fa5;
       --border: #dfd6c8;
+      --mat: rgba(27, 31, 38, 0.22);
     }
     * { box-sizing: border-box; }
     body {
@@ -45,7 +47,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 8px;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); letter-spacing: 0.3px; }
     .clock { font-size: 0.85rem; color: var(--muted); }
     .hdr-nav {
       display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
@@ -59,12 +61,15 @@
       border-radius: 8px;
       padding: 6px 10px;
     }
-    button { cursor: pointer; }
+    button { cursor: pointer; transition: border-color .15s, background .15s; }
     button:hover { border-color: var(--accent); }
     button.active {
       background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    button.primary {
+      background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 16px; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -75,33 +80,35 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
     .card.clickable { cursor: pointer; transition: transform .12s, border-color .12s; }
     .card.clickable:hover { transform: translateY(-2px); border-color: var(--accent); }
     .muted { color: var(--muted); font-size: 0.9rem; }
     .pill {
-      display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+      display: inline-block; font-size: 0.74rem; padding: 2px 8px;
       border-radius: 999px; background: var(--card-2); border: 1px solid var(--border);
       margin: 2px 4px 2px 0;
     }
     .quote-banner {
       border-left: 4px solid var(--accent);
       background: var(--card);
-      padding: 14px;
+      padding: 14px 16px;
       border-radius: 10px;
       margin-bottom: 14px;
     }
-    .pose-svg { width: 100%; height: 140px; display: block; margin-bottom: 8px; }
-    .spine-axis { stroke: rgba(255,255,255,0.18); stroke-dasharray: 4 4; }
-    [data-theme="light"] .spine-axis { stroke: rgba(0,0,0,0.18); }
-
-    /* Trátaka (candle gazing) */
+    .pose-svg { width: 100%; height: 135px; display: block; margin-bottom: 4px; }
+    .sym-svg { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .section-title { margin: 22px 0 10px; font-size: 1.25rem; }
     .candle-stage {
       background: #050608;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
       margin-top: 12px;
     }
     .flame {
@@ -121,26 +128,46 @@
       50% { transform: scale(1.04, 1.08) rotate(1.5deg); opacity: 1; }
       100% { transform: scale(0.96, 0.94) rotate(-0.5deg); opacity: .88; }
     }
-
-    /* Modál */
+    .breath-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .breath-circle {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      margin: 12px auto;
+      background: radial-gradient(circle, var(--accent-2), transparent 72%);
+      border: 2px solid var(--accent-2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.2rem;
+      transition: transform 1s ease-in-out;
+    }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
       display: none; align-items: center; justify-content: center;
       padding: 16px; z-index: 100;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; max-width: 640px; width: 100%;
+      border-radius: 14px; max-width: 680px; width: 100%;
       max-height: 88vh; overflow: auto; padding: 18px;
     }
     .modal-hdr {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 10px;
     }
-    .section-title { margin: 20px 0 10px; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .hidden { display: none !important; }
+    .mat-overlay {
+      position: fixed; inset: 0; background: var(--bg);
+      z-index: 120; display: none; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px; text-align: center;
+    }
+    .mat-overlay.open { display: flex; }
+    .mat-overlay .pose-svg { height: 260px; max-width: 360px; }
   </style>
 </head>
 <body>
@@ -164,9 +191,7 @@
       </div>
     </div>
   </header>
-
   <main id="app"></main>
-
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal">
       <div class="modal-hdr">
@@ -176,126 +201,276 @@
       <div id="modalBody"></div>
     </div>
   </div>
-
+  <div class="mat-overlay" id="matOverlay">
+    <div class="muted" id="matCounter"></div>
+    <h2 id="matTitle" style="margin:6px 0;"></h2>
+    <div class="muted" id="matSanskrit"></div>
+    <div id="matSvg" style="width:100%; max-width:380px;"></div>
+    <p id="matDesc" style="max-width:520px;"></p>
+    <div style="font-size:2rem; font-weight:700; margin:8px 0;" id="matTimer">00:30</div>
+    <div class="row">
+      <button onclick="matPrev()">Předchozí</button>
+      <button class="primary" onclick="matTogglePause()" id="matPauseBtn">Pauza</button>
+      <button onclick="matNext()">Další</button>
+      <button onclick="closeMat()">Ukončit</button>
+    </div>
+  </div>
   <script>
-    // --- STAV APLIKACE ---
     const state = {
       tab: 'sequences',
       lang: 'cs',
       theme: localStorage.getItem('joga_theme') || 'dark',
       quoteIndex: 0,
+      asanaSeries: 'all',
+      asanaSearch: '',
       quoteAuthor: 'all',
       quoteSearch: '',
       customSequence: JSON.parse(localStorage.getItem('joga_custom_seq') || '[]'),
       customQuotes: JSON.parse(localStorage.getItem('joga_custom_quotes') || '[]'),
-      pranayamaTimer: null,
+      breathTimer: null,
       tratkaTimer: null,
-      tratkaRemaining: 0
+      tratkaRemaining: 0,
+      matList: [],
+      matIdx: 0,
+      matSec: 30,
+      matTimer: null,
+      matPaused: false
     };
     document.documentElement.setAttribute('data-theme', state.theme);
 
-    // --- ZVUK GONGU (Web Audio API, bez externích souborů) ---
     function playGong() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const now = ctx.currentTime;
-        [110, 165, 220].forEach((freq, i) => {
+        [110, 165, 220, 330].forEach((f, i) => {
           const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const g = ctx.createGain();
           osc.type = i === 0 ? 'sine' : 'triangle';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.18 / (i + 1), now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
-          osc.connect(gain).connect(ctx.destination);
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.18 / (i + 1), now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+          osc.connect(g).connect(ctx.destination);
           osc.start(now);
           osc.stop(now + 3.3);
         });
       } catch (e) {}
     }
 
-    // --- UKÁZKOVÁ DATA (v plné verzi všech 31 ásan, 12 božstev, 8 symbolů, 60+ citátů) ---
+    function silhouetteTemplate(type) {
+      const f = 'var(--text)';
+      const mat = '<line x1="18" y1="108" x2="162" y2="108" stroke="var(--mat)" stroke-width="2.5" stroke-linecap="round"/>';
+      const shapes = {
+        standing: `<circle cx="90" cy="19" r="7.5" fill="${f}"/><circle cx="90" cy="11" r="3.5" fill="${f}"/><path d="M84 28 C80 38 78 52 82 64 L78 106 L86 106 L90 72 L94 106 L102 106 L98 64 C102 52 100 38 96 28 Z" fill="${f}"/><path d="M83 31 L66 56 L72 60 L85 40 Z M97 31 L114 56 L108 60 L95 40 Z" fill="${f}"/>`,
+        warrior: `<circle cx="88" cy="24" r="7" fill="${f}"/><circle cx="84" cy="17" r="3.2" fill="${f}"/><path d="M83 32 L93 32 L96 63 L126 106 L116 106 L88 68 L62 106 L52 106 L74 63 Z" fill="${f}"/><path d="M86 35 L42 38 L42 44 L86 42 Z M90 35 L136 38 L136 44 L90 42 Z" fill="${f}"/>`,
+        dog: `<circle cx="62" cy="70" r="6.5" fill="${f}"/><circle cx="57" cy="65" r="3" fill="${f}"/><path d="M40 106 L66 64 L98 34 L106 40 L74 72 L49 106 Z M98 34 L138 106 L128 106 L94 46 Z" fill="${f}"/>`,
+        cobra: `<circle cx="118" cy="40" r="7" fill="${f}"/><circle cx="113" cy="34" r="3.2" fill="${f}"/><path d="M36 104 L96 104 C112 104 122 86 122 60 L114 58 C110 80 100 94 86 94 L36 96 Z M106 72 L120 104 L112 104 L98 76 Z" fill="${f}"/>`,
+        seated: `<circle cx="90" cy="32" r="7.5" fill="${f}"/><circle cx="90" cy="24" r="3.5" fill="${f}"/><path d="M82 42 C78 56 78 72 80 82 L50 102 C50 106 60 106 90 106 C120 106 130 106 130 102 L100 82 C102 72 102 56 98 42 Z M80 46 L58 82 L64 85 L84 56 Z M100 46 L122 82 L116 85 L96 56 Z" fill="${f}"/>`,
+        forward: `<circle cx="122" cy="86" r="6.5" fill="${f}"/><circle cx="126" cy="81" r="3" fill="${f}"/><path d="M42 104 L138 104 L138 96 L84 96 C92 80 108 74 122 80 L122 72 C102 64 80 74 68 96 L42 96 Z" fill="${f}"/>`,
+        backbend: `<circle cx="116" cy="84" r="6.5" fill="${f}"/><circle cx="121" cy="88" r="3" fill="${f}"/><path d="M52 106 C56 64 104 54 126 88 L120 96 C100 66 64 74 60 106 Z M56 78 L48 106 L55 106 L62 82 Z M124 88 L132 106 L124 106 L118 92 Z" fill="${f}"/>`,
+        inversion: `<circle cx="90" cy="96" r="7" fill="${f}"/><circle cx="84" cy="100" r="3" fill="${f}"/><path d="M84 88 L96 88 L98 52 L96 14 L88 14 L86 52 Z M86 84 L68 106 L76 106 L90 88 Z M94 84 L112 106 L104 106 L90 88 Z" fill="${f}"/>`,
+        balance: `<circle cx="90" cy="24" r="7" fill="${f}"/><circle cx="90" cy="16" r="3.2" fill="${f}"/><path d="M84 34 L96 34 L96 66 L94 106 L86 106 L86 70 L66 66 L66 58 L84 62 Z M85 38 L62 20 L67 16 L88 34 Z M95 38 L118 20 L113 16 L92 34 Z" fill="${f}"/>`,
+        savasana: `<circle cx="38" cy="96" r="6.5" fill="${f}"/><circle cx="32" cy="94" r="3" fill="${f}"/><path d="M46 98 L148 98 L148 105 L46 105 Z M56 96 L82 90 L84 96 L56 102 Z" fill="${f}"/>`
+      };
+      return `<svg class="pose-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">${mat}${shapes[type] || shapes.standing}</svg>`;
+    }
     const ASANAS = [
-      { id: 'tadasana', cs: 'Hora', en: 'Mountain Pose', sanskrit: 'Tádásana', series: 'Hatha', stepsCs: 'Postav se rovně, chodidla paralelně, aktivuj nohy a vytáhni temeno hlavy vzhůru.' },
-      { id: 'adhoMukha', cs: 'Pes hlavou dolů', en: 'Downward Dog', sanskrit: 'Adho Mukha Švánásana', series: 'Aštánga 1', stepsCs: 'Dlaně na šířku ramen, boky vzhůru a vzad, protáhni páteř.' },
-      { id: 'virabhadrasanaA', cs: 'Bojovník I', en: 'Warrior I', sanskrit: 'Vírabhadrásana A', series: 'Aštánga 1', stepsCs: 'Přední koleno nad kotník, zadní noha propnutá, paže vzhůru.' },
-      { id: 'sirsasana', cs: 'Stoj na hlavě', en: 'Headstand', sanskrit: 'Šíršásana', series: 'Aštánga 1', stepsCs: 'Pevný základ předloktí, aktivní střed těla, pomalu zvedej nohy vzhůru.' }
+      {id:'tadasana', cs:'Hora', en:'Mountain Pose', sanskrit:'Tádásana', series:'Hatha', t:'standing', d:'Základní stojná pozice, rovnováha, aktivní nohy a dlouhá páteř.'},
+      {id:'svastikasana', cs:'Příznivý sed', en:'Auspicious Pose', sanskrit:'Svastikásana', series:'Hatha', t:'seated', d:'Klasická meditační pozice z Hatha Yoga Pradipiky.'},
+      {id:'gomukhasana', cs:'Kraví tlama', en:'Cow Face Pose', sanskrit:'Gómukhásana', series:'Hatha', t:'seated', d:'Otevírá kyčle i ramena, proplétání paží za zády.'},
+      {id:'virasana', cs:'Hrdina', en:'Hero Pose', sanskrit:'Vírásana', series:'Hatha', t:'seated', d:'Sed mezi patami, protahuje kotníky a stehna.'},
+      {id:'kurmasana_h', cs:'Želva (Hatha)', en:'Tortoise Pose', sanskrit:'Kúrmásana', series:'Hatha', t:'forward', d:'Hluboký předklon v sedu s pažemi pod koleny.'},
+      {id:'kukkutasana', cs:'Kohout', en:'Cockerel Pose', sanskrit:'Kukkutásana', series:'Hatha', t:'balance', d:'Balanční pozice na rukou v lotosovém sedu.'},
+      {id:'uttanakurmasana', cs:'Zvednutá želva', en:'Upward Tortoise', sanskrit:'Uttánakúrmásana', series:'Hatha', t:'balance', d:'Náročná varianta z Hatha Yoga Pradipiky.'},
+      {id:'dhanurasana', cs:'Luk', en:'Bow Pose', sanskrit:'Dhanurásana', series:'Hatha', t:'backbend', d:'Záklon na břiše s uchopením kotníků.'},
+      {id:'matsyendrasana', cs:'Král ryb (plná)', en:'Lord of the Fishes', sanskrit:'Matsjéndrásana', series:'Hatha', t:'seated', d:'Hluboká spinální rotace v sedu.'},
+      {id:'paschimottanasana_h', cs:'Kleště (Hatha)', en:'Seated Forward Bend', sanskrit:'Paščimóttánásana', series:'Hatha', t:'forward', d:'Klasický hluboký předklon v sedu.'},
+      {id:'mayurasana', cs:'Páv', en:'Peacock Pose', sanskrit:'Majúrásana', series:'Hatha', t:'balance', d:'Silová balanční pozice na rukou, posiluje trávení.'},
+      {id:'savasana', cs:'Mrtvola (relaxace)', en:'Corpse Pose', sanskrit:'Šavásana', series:'Hatha', t:'savasana', d:'Závěrečná hluboká relaxace celého těla i mysli.'},
+      {id:'siddhasana', cs:'Dokonalý sed', en:'Accomplished Pose', sanskrit:'Siddhásana', series:'Hatha', t:'seated', d:'Nejvyšší meditační sed dle Hatha Yoga Pradipiky.'},
+      {id:'padmasana', cs:'Lotos', en:'Lotus Pose', sanskrit:'Padmásana', series:'Hatha', t:'seated', d:'Klasický zkřížený sed pro meditaci a pránájámu.'},
+      {id:'simhasana', cs:'Lev', en:'Lion Pose', sanskrit:'Simhásana', series:'Hatha', t:'seated', d:'Uvolňuje napětí v obličeji, hrdle i čelisti.'},
+      {id:'bhadrasana', cs:'Trůn / Šťastný sed', en:'Gracious Pose', sanskrit:'Bhadrásana', series:'Hatha', t:'seated', d:'Chodidla u sebe, otevřené kyčle.'},
+      {id:'vrksasana', cs:'Strom', en:'Tree Pose', sanskrit:'Vrkšásana', series:'Hatha', t:'balance', d:'Balanční pozice na jedné noze.'},
+      {id:'bhujangasana', cs:'Kobra', en:'Cobra Pose', sanskrit:'Bhudžangásana', series:'Hatha', t:'cobra', d:'Jemný záklon, otevírá hrudník.'},
+      {id:'setubandhasana', cs:'Most', en:'Bridge Pose', sanskrit:'Sétubandhásana', series:'Hatha', t:'backbend', d:'Otevírá přední stranu těla a posiluje hýždě.'},
+      {id:'balasana', cs:'Dítě', en:'Child Pose', sanskrit:'Bálásana', series:'Hatha', t:'forward', d:'Odpočinková pozice uvolňující záda.'},
+      {id:'padangusthasana', cs:'Uchopení palců', en:'Big Toe Pose', sanskrit:'Pádángušthásana', series:'Aštánga 1', t:'forward', d:'Předklon ve stoji s uchopením palců nohou.'},
+      {id:'padahastasana', cs:'Ruce pod chodidla', en:'Hand Under Foot', sanskrit:'Pádahastásana', series:'Aštánga 1', t:'forward', d:'Hluboký předklon s dlaněmi pod chodidly.'},
+      {id:'utthitatrikonasana', cs:'Trojúhelník', en:'Extended Triangle', sanskrit:'Utthita Trikónásana', series:'Aštánga 1', t:'warrior', d:'Otevření boků, protažení zadní strany nohou.'},
+      {id:'parivrttatrikonasana', cs:'Obrácený trojúhelník', en:'Revolved Triangle', sanskrit:'Parivrtta Trikónásana', series:'Aštánga 1', t:'warrior', d:'Rotace ve stoje s důrazem na rovnováhu.'},
+      {id:'utthitaparsvakonasana', cs:'Protažený úhel', en:'Extended Side Angle', sanskrit:'Utthita Páršvakónásana', series:'Aštánga 1', t:'warrior', d:'Dlouhá linie od zadního chodidla ke konečkům prstů.'},
+      {id:'parivrttaparsvakonasana', cs:'Obrácený úhel', en:'Revolved Side Angle', sanskrit:'Parivrtta Páršvakónásana', series:'Aštánga 1', t:'warrior', d:'Hluboká rotace ve výpadu.'},
+      {id:'prasaritaA', cs:'Rozkročený předklon A', en:'Wide Forward Fold A', sanskrit:'Prasárita Pádóttánásana A', series:'Aštánga 1', t:'forward', d:'Dlaně na zemi mezi chodidly.'},
+      {id:'prasaritaB', cs:'Rozkročený předklon B', en:'Wide Forward Fold B', sanskrit:'Prasárita Pádóttánásana B', series:'Aštánga 1', t:'forward', d:'Ruce v bok během předklonu.'},
+      {id:'prasaritaC', cs:'Rozkročený předklon C', en:'Wide Forward Fold C', sanskrit:'Prasárita Pádóttánásana C', series:'Aštánga 1', t:'forward', d:'Propletené prsty za zády.'},
+      {id:'prasaritaD', cs:'Rozkročený předklon D', en:'Wide Forward Fold D', sanskrit:'Prasárita Pádóttánásana D', series:'Aštánga 1', t:'forward', d:'Uchopení palců nohou v širokém stoji.'},
+      {id:'parsvottanasana', cs:'Intenzivní úklon', en:'Pyramid Pose', sanskrit:'Páršvóttánásana', series:'Aštánga 1', t:'forward', d:'Předklon k přední noze, ruce v modlitbě za zády.'},
+      {id:'utthitahasta', cs:'Zvednutá noha', en:'Extended Hand-to-Toe', sanskrit:'Utthita Hasta Pádángušthásana', series:'Aštánga 1', t:'balance', d:'Balanční pozice s vytaženou nohou.'},
+      {id:'ardhabaddhapadma', cs:'Poloviční lotos ve stoji', en:'Half Bound Lotus Standing', sanskrit:'Ardha Baddha Padmóttánásana', series:'Aštánga 1', t:'balance', d:'Rovnováha a předklon v polovičním lotosu.'},
+      {id:'utkatasana', cs:'Židle', en:'Chair Pose', sanskrit:'Utkatásana', series:'Aštánga 1', t:'standing', d:'Posiluje stehna, kotníky a záda.'},
+      {id:'virabhadrasanaA', cs:'Bojovník I', en:'Warrior I', sanskrit:'Vírabhadrásana A', series:'Aštánga 1', t:'warrior', d:'Boky směřují vpřed, paže vzhůru.'},
+      {id:'virabhadrasanaB', cs:'Bojovník II', en:'Warrior II', sanskrit:'Vírabhadrásana B', series:'Aštánga 1', t:'warrior', d:'Otevřené boky, pohled přes přední ruku.'},
+      {id:'adhomukha', cs:'Pes hlavou dolů', en:'Downward Dog', sanskrit:'Adho Mukha Švánásana', series:'Aštánga 1', t:'dog', d:'Klíčová přechodová pozice vinyasy.'},
+      {id:'urdhvamukha', cs:'Pes hlavou vzhůru', en:'Upward Dog', sanskrit:'Úrdhva Mukha Švánásana', series:'Aštánga 1', t:'cobra', d:'Otevírá hrudník, tělo nad podložkou.'},
+      {id:'chaturanga', cs:'Klik na čtyřech', en:'Four-Limbed Staff', sanskrit:'Čaturanga Dandásana', series:'Aštánga 1', t:'dog', d:'Silová pozice zpevňující střed těla.'},
+      {id:'dandasana', cs:'Hůl', en:'Staff Pose', sanskrit:'Dandásana', series:'Aštánga 1', t:'seated', d:'Základní aktivní sed s rovnými zády.'},
+      {id:'purvottanasana', cs:'Obrácené prkno', en:'Upward Plank', sanskrit:'Púrvóttánásana', series:'Aštánga 1', t:'backbend', d:'Otevírá ramena a přední stranu těla.'},
+      {id:'janusirsasanaA', cs:'Hlava ke koleni A', en:'Head-to-Knee A', sanskrit:'Džánu Šíršásana A', series:'Aštánga 1', t:'forward', d:'Asymetrický předklon v sedu.'},
+      {id:'janusirsasanaB', cs:'Hlava ke koleni B', en:'Head-to-Knee B', sanskrit:'Džánu Šíršásana B', series:'Aštánga 1', t:'forward', d:'Sed na patě s předklonem.'},
+      {id:'janusirsasanaC', cs:'Hlava ke koleni C', en:'Head-to-Knee C', sanskrit:'Džánu Šíršásana C', series:'Aštánga 1', t:'forward', d:'Otevřený kotník a hluboký předklon.'},
+      {id:'marichyasanaA', cs:'Maríčiásana A', en:'Marichi Pose A', sanskrit:'Maríčiásana A', series:'Aštánga 1', t:'forward', d:'Předklon s opásáním pokrčeného kolene.'},
+      {id:'marichyasanaB', cs:'Maríčiásana B', en:'Marichi Pose B', sanskrit:'Maríčiásana B', series:'Aštánga 1', t:'forward', d:'Varianta s jednou nohou v pololotosu.'},
+      {id:'marichyasanaC', cs:'Maríčiásana C', en:'Marichi Pose C', sanskrit:'Maríčiásana C', series:'Aštánga 1', t:'seated', d:'Rotace v sedu s úchopem za zády.'},
+      {id:'marichyasanaD', cs:'Maríčiásana D', en:'Marichi Pose D', sanskrit:'Maríčiásana D', series:'Aštánga 1', t:'seated', d:'Hluboká rotace v pololotosu.'},
+      {id:'navasana', cs:'Loďka', en:'Boat Pose', sanskrit:'Návásana', series:'Aštánga 1', t:'balance', d:'Posiluje hluboké břišní svaly a kyčle.'},
+      {id:'bhujapidasana', cs:'Tlak na paže', en:'Arm Pressure Pose', sanskrit:'Bhudžapídásana', series:'Aštánga 1', t:'balance', d:'Balanční pozice na rukou s překříženými kotníky.'},
+      {id:'suptakurmasana', cs:'Spící želva', en:'Sleeping Tortoise', sanskrit:'Supta Kúrmásana', series:'Aštánga 1', t:'forward', d:'Hluboký předklon s nohama za hlavou.'},
+      {id:'garbhapindasana', cs:'Zárodek v lůně', en:'Embryo in Womb', sanskrit:'Garbha Pindásana', series:'Aštánga 1', t:'seated', d:'Paže protažené skrze nohy v lotosu.'},
+      {id:'baddhakonasana', cs:'Motýl', en:'Bound Angle Pose', sanskrit:'Baddha Kónásana', series:'Aštánga 1', t:'forward', d:'Otevírá kyčle, chodidla u sebe.'},
+      {id:'upavisthakonasana', cs:'Široký předklon v sedu', en:'Wide-Angle Seated', sanskrit:'Upavištha Kónásana', series:'Aštánga 1', t:'forward', d:'Hluboké protažení vnitřních stehen.'},
+      {id:'suptakonasana', cs:'Úhel v lehu', en:'Reclining Angle', sanskrit:'Supta Kónásana', series:'Aštánga 1', t:'inversion', d:'Nohy za hlavou v širokém roznožení.'},
+      {id:'suptapadangusthasana', cs:'Uchopení palce v lehu', en:'Reclining Big Toe', sanskrit:'Supta Pádángušthásana', series:'Aštánga 1', t:'savasana', d:'Protahuje hamstringy vleže na zádech.'},
+      {id:'ubhayapadangusthasana', cs:'Uchopení obou palců', en:'Both Big Toes', sanskrit:'Ubhaja Pádángušthásana', series:'Aštánga 1', t:'balance', d:'Rovnováha na sedacích kostech.'},
+      {id:'urdhvamukhapasch', cs:'Předklon vzhůru', en:'Upward Facing Fold', sanskrit:'Úrdhva Mukha Paščimóttánásana', series:'Aštánga 1', t:'balance', d:'Balanční pozice s rovnými nohami.'},
+      {id:'salambasarvangasana', cs:'Svíčka', en:'Shoulderstand', sanskrit:'Sálamba Sarvángásana', series:'Aštánga 1', t:'inversion', d:'Královna ásan — zklidňuje nervový systém.'},
+      {id:'halasana', cs:'Pluh', en:'Plough Pose', sanskrit:'Halásana', series:'Aštánga 1', t:'inversion', d:'Protahuje celou páteř a šíji.'},
+      {id:'karnapidasana', cs:'Tlak na uši', en:'Ear Pressure Pose', sanskrit:'Karnapídásana', series:'Aštánga 1', t:'inversion', d:'Kolena u uší v pluhu.'},
+      {id:'urdhvapadmasana', cs:'Obrácený lotos', en:'Upward Lotus', sanskrit:'Úrdhva Padmásana', series:'Aštánga 1', t:'inversion', d:'Lotosový sed ve svíčce.'},
+      {id:'pindasana', cs:'Zárodek ve svíčce', en:'Embryo in Shoulderstand', sanskrit:'Pindásana', series:'Aštánga 1', t:'inversion', d:'Zabalení lotosu k hrudníku.'},
+      {id:'matsyasana', cs:'Ryba', en:'Fish Pose', sanskrit:'Matsjásana', series:'Aštánga 1', t:'backbend', d:'Otevírá hrudník a krk po svíčce.'},
+      {id:'uttanapadasana', cs:'Zvednuté nohy', en:'Extended Legs', sanskrit:'Uttána Pádásana', series:'Aštánga 1', t:'backbend', d:'Varianta ryby s nohama ve vzduchu.'},
+      {id:'sirsasana', cs:'Stoj na hlavě', en:'Headstand', sanskrit:'Šíršásana', series:'Aštánga 1', t:'inversion', d:'Král ásan — obrací krevní oběh.'},
+      {id:'urdhvadhanurasana', cs:'Kolo / Most', en:'Upward Bow', sanskrit:'Úrdhva Dhanurásana', series:'Aštánga 1', t:'backbend', d:'Plný záklon na konci sekvence.'},
+      {id:'pasasana', cs:'Smyčka', en:'Noose Pose', sanskrit:'Pášásana', series:'Aštánga 2', t:'seated', d:'Hluboká rotace v dřepu s úchopem za zády.'},
+      {id:'krounchasana', cs:'Volavka', en:'Heron Pose', sanskrit:'Krounčásana', series:'Aštánga 2', t:'forward', d:'Jedna noha vytažená vzhůru v sedu.'},
+      {id:'salabhasana', cs:'Kobylka', en:'Locust Pose', sanskrit:'Šalabhásana', series:'Aštánga 2', t:'cobra', d:'Posiluje zádové svaly na břiše.'},
+      {id:'bhekasana', cs:'Žába', en:'Frog Pose', sanskrit:'Bhékásana', series:'Aštánga 2', t:'cobra', d:'Hluboké protažení předních stehen.'},
+      {id:'ustrasana', cs:'Velbloud', en:'Camel Pose', sanskrit:'Uštrásana', series:'Aštánga 2', t:'backbend', d:'Výrazné otevření hrudníku v kleku.'},
+      {id:'laghuvajrasana', cs:'Malý blesk', en:'Little Thunderbolt', sanskrit:'Laghu Vadžrásana', series:'Aštánga 2', t:'backbend', d:'Záklon s temenem hlavy na podložce.'},
+      {id:'kapotasana', cs:'Holub (záklon)', en:'Pigeon Backbend', sanskrit:'Kapótásana', series:'Aštánga 2', t:'backbend', d:'Jeden z nejhlubších záklonů 2. série.'},
+      {id:'suptavajrasana', cs:'Spící blesk', en:'Reclining Thunderbolt', sanskrit:'Supta Vadžrásana', series:'Aštánga 2', t:'backbend', d:'Záklon vleže s rukama pod rameny.'},
+      {id:'bakasana', cs:'Vrána / Jeřáb', en:'Crane Pose', sanskrit:'Bakásana', series:'Aštánga 2', t:'balance', d:'Balanční pozice na rukou.'},
+      {id:'bharadvajasana', cs:'Bharadvádžova rotace', en:'Bharadvaja Twist', sanskrit:'Bharadvádžásana', series:'Aštánga 2', t:'seated', d:'Jemná rotace v pololotosu.'},
+      {id:'ardhamatsyendrasana', cs:'Poloviční král ryb', en:'Half Lord of the Fishes', sanskrit:'Ardha Matsjéndrásana', series:'Aštánga 2', t:'seated', d:'Hluboká rotace páteře v sedu.'},
+      {id:'ekapadasirsasana', cs:'Noha za hlavou', en:'Leg Behind Head', sanskrit:'Éka Páda Šíršásana', series:'Aštánga 2', t:'seated', d:'Výrazné otevření kyčlí.'},
+      {id:'dvipadasirsasana', cs:'Obě nohy za hlavou', en:'Both Legs Behind Head', sanskrit:'Dvi Páda Šíršásana', series:'Aštánga 2', t:'seated', d:'Pokročilá pozice 2. série.'},
+      {id:'yoganidrasana', cs:'Jógový spánek', en:'Yogic Sleep Pose', sanskrit:'Jóga Nidrāsana', series:'Aštánga 2', t:'savasana', d:'Hluboká flexe páteře vleže.'},
+      {id:'tittibhasana', cs:'Světluška', en:'Firefly Pose', sanskrit:'Tittibhásana', series:'Aštánga 2', t:'balance', d:'Balanční pozice s nohama vpřed.'},
+      {id:'pinchamayurasana', cs:'Stoj na předloktích', en:'Feathered Peacock', sanskrit:'Pinča Majúrásana', series:'Aštánga 2', t:'inversion', d:'Inverzní balanční pozice na předloktích.'},
+      {id:'karandavasana', cs:'Kachna', en:'Himalayan Duck', sanskrit:'Karandavásana', series:'Aštánga 2', t:'inversion', d:'Lotos spuštěný v pinča majúrásaně.'},
+      {id:'vatayanasana', cs:'Kůň', en:'Horse Pose', sanskrit:'Vátájanásana', series:'Aštánga 2', t:'balance', d:'Balanční pozice v pololotosu na koleni.'},
+      {id:'parighasana', cs:'Závora', en:'Gate Pose', sanskrit:'Parighásana', series:'Aštánga 2', t:'warrior', d:'Úklon do strany v kleku.'},
+      {id:'hanumanasana', cs:'Opice (provaz)', en:'Monkey Pose', sanskrit:'Hanumánásana', series:'Aštánga 2', t:'forward', d:'Plný předozadní rozštěp.'}
     ];
 
     const PRANAYAMA = [
-      { id: 'sama', name: 'Sama Vritti', ratio: '4 - 4 - 4 - 4', desc: 'Rovnoměrný dech se zádrží po nádechu i po výdechu.' },
-      { id: 'nadi', name: 'Nádí Šódhana', ratio: '4 - 4 - 8 - 0', desc: 'Střídavé dýchání nosními dírkami se zádrží po nádechu.' },
-      { id: 'ujjayi', name: 'Udždžájí', ratio: '5 - 0 - 5 - 0', desc: 'Vítězný dech s jemným zúžením hlasivkové štěrbiny.' },
-      { id: 'kumbhaka', name: 'Antar Kumbhaka', ratio: '4 - 8 - 6 - 0', desc: 'Hluboká zádrž dechu po nádechu.' }
+      {name:'Sama Vritti', ratio:'4 - 4 - 4 - 4', cycle:[4,4,4,4], desc:'Rovnoměrný dech se zádržemi po nádechu i výdechu.'},
+      {name:'Nádí Šódhana', ratio:'4 - 4 - 8 - 0', cycle:[4,4,8,0], desc:'Střídavé dýchání nosními dírkami pro rovnováhu.'},
+      {name:'Udždžájí', ratio:'5 - 0 - 5 - 0', cycle:[5,0,5,0], desc:'Vítězný dech s jemným zúžením hlasivek.'},
+      {name:'Bhastrika', ratio:'1 - 0 - 1 - 0', cycle:[1,0,1,0], desc:'Ohnivý dech kovářského měchu pro energii.'},
+      {name:'Kapálabhátí', ratio:'1 - 0 - 1 - 0', cycle:[1,0,1,0], desc:'Očistný dech s aktivním výdechem.'},
+      {name:'Bhrámarí', ratio:'4 - 0 - 8 - 0', cycle:[4,0,8,0], desc:'Bzučivý dech včely zklidňující mysl.'},
+      {name:'Šítalí', ratio:'4 - 2 - 6 - 0', cycle:[4,2,6,0], desc:'Ochlazující dech svinutým jazykem.'},
+      {name:'Antar Kumbhaka', ratio:'4 - 8 - 6 - 0', cycle:[4,8,6,0], desc:'Hluboká zádrž dechu po nádechu.'}
+    ];
+
+    const MUDRAS = [
+      {name:'Gján mudra', sanskrit:'Jñāna', sym:'○', desc:'Špička palce a ukazováčku se dotýkají. Podporuje soustředění a moudrost.'},
+      {name:'Aňdžali mudra', sanskrit:'Añjali', sym:'🙏', desc:'Dlaně spojené u srdce — úcta, jednota a vděčnost.'},
+      {name:'Prána mudra', sanskrit:'Prāṇa', sym:'✦', desc:'Palec, prsteníček a malíček. Zvyšuje vitalitu a energii.'},
+      {name:'Apána mudra', sanskrit:'Apāna', sym:'◈', desc:'Palec, prostředníček a prsteníček. Podporuje detoxikaci a očistu.'},
+      {name:'Dhjána mudra', sanskrit:'Dhyāna', sym:'◎', desc:'Pravá dlaň v levé, palce spojené. Klasická meditační mudra.'},
+      {name:'Súrja mudra', sanskrit:'Sūrya', sym:'☀', desc:'Prsteníček pod palcem. Aktivuje vnitřní oheň (agni).'}
+    ];
+
+    const DEITIES = [
+      {name:'Šiva', role:'Transformace & Ádijógí', mantra:'Om Namah Shivaya', color:'#4ea8de', desc:'První jogín, symbol čistého vědomí a destrukce ega. Tradičně zobrazován v meditaci na hoře Kailás s trojzubcem (trišúla) a půlměsícem.'},
+      {name:'Višnu', role:'Udržovatel vesmíru', mantra:'Om Namo Narayanaya', color:'#3a86ff', desc:'Symbol rovnováhy a ochrany dharmy. Má modrou pleť, čtyři paže s lasturou, diskem, lotosem a palcátem.'},
+      {name:'Brahma', role:'Stvořitel', mantra:'Om Brahmane Namah', color:'#f4a261', desc:'Čtyřhlavý bůh stvoření sedící na lotosu, drží Védy a meditační růženec (málá).'},
+      {name:'Ganéša', role:'Odstraňovač překážek', mantra:'Om Gam Ganapataye Namah', color:'#e76f51', desc:'Bůh se sloní hlavou, patron začátků a moudrosti. V józe připomíná pevný základ.'},
+      {name:'Hanumán', role:'Oddanost & síla', mantra:'Om Hanumate Namah', color:'#f77f00', desc:'Symbol nesobecké služby (bhakti), odvahy a naprosté oddanosti.'},
+      {name:'Krišna', role:'Láska & Bhagavadgíta', mantra:'Om Namo Bhagavate Vasudevaya', color:'#4361ee', desc:'Avatár Višnua, učitel jógy v Bhagavadgítě. Často zobrazován s flétnou.'},
+      {name:'Ráma', role:'Dharma & pravda', mantra:'Sri Ram Jai Ram Jai Jai Ram', color:'#52b788', desc:'Symbol spravedlnosti, čestnosti a pevné mysli.'},
+      {name:'Durgá', role:'Ochrana & vnitřní síla', mantra:'Om Dum Durgayei Namah', color:'#d62828', desc:'Neporazitelná bohyně jedoucí na lvu, chrání před negativitou a egem.'},
+      {name:'Kálí', role:'Čas & osvobození', mantra:'Om Krim Kalikayei Namah', color:'#7209b7', desc:'Divoká forma Šakti ničící iluze (máju) a přinášející duchovní svobodu.'},
+      {name:'Lakšmí', role:'Hojnost & harmonie', mantra:'Om Shrim Mahalakshmiyei Namah', color:'#e09f3e', desc:'Bohyně hojnosti, krásy a vnitřního míru sedící na rozkvetlém lotosu.'},
+      {name:'Sarasvatí', role:'Moudrost & umění', mantra:'Om Aim Saraswatyai Namah', color:'#90e0ef', desc:'Bohyně vědění, řeči a hudby, drží strunný nástroj vína.'},
+      {name:'Súrja', role:'Slunce & životní energie', mantra:'Om Suryaya Namah', color:'#ffb703', desc:'Bůh slunce uctívaný v Pozdravech slunci (Súrja Namaskár).'}
+    ];
+
+    const SYMBOLS = [
+      {name:'Óm (Aum)', glyph:'ॐ', desc:'Prapůvodní zvuk vesmíru. Tři křivky značí bdění, sen a hluboký spánek; tečka čisté vědomí.'},
+      {name:'Lotos (Padma)', glyph:'✿', desc:'Symbol čistoty a duchovního růstu — vyrůstá z bahna, ale kvete nedotčen nad hladinou.'},
+      {name:'Šrí Jantra', glyph:'✡', desc:'Posvátná geometrie devíti trojúhelníků představující jednotu Šivy a Šakti.'},
+      {name:'Hamsa', glyph:'✋', desc:'Ochranný symbol dlaně s okem uprostřed, přináší klid a odhání negativitu.'},
+      {name:'Unalome', glyph:'∿', desc:'Cesta životem — spirála značí počáteční chaos, přímka osvícení.'},
+      {name:'Kolo čaker', glyph:'☸', desc:'Symbol nepřetržitého toku prány a rovnováhy energetických center.'},
+      {name:'Trišúla', glyph:'Ψ', desc:'Šivův trojzubec reprezentující tři guny (sattva, radžas, tamas) a tři kanály (ida, pingala, sušumna).'},
+      {name:'Nekonečný uzel', glyph:'∞', desc:'Propojení moudrosti a soucitu bez začátku a konce.'}
     ];
 
     const CHAKRAS = [
-      { id: 'muladhara', name: 'Múládhára (Kořenová)', color: '#d62828', mantra: 'LAM', element: 'Země', meaning: 'Stabilita, bezpečí, uzemnění.', poses: ['tadasana'] },
-      { id: 'svadhisthana', name: 'Svádhišthána (Sakrální)', color: '#f77f00', mantra: 'VAM', element: 'Voda', meaning: 'Tvořivost, plynulost, emoce.', poses: ['virabhadrasanaA'] },
-      { id: 'manipura', name: 'Manipúra (Solar plexus)', color: '#fcbf49', mantra: 'RAM', element: 'Oheň', meaning: 'Síla vůle, sebedůvěra, transformace.', poses: ['adhoMukha'] },
-      { id: 'anahata', name: 'Anáhata (Srdeční)', color: '#52b788', mantra: 'YAM', element: 'Vzduch', meaning: 'Soucit, láska, rovnováha.', poses: ['tadasana'] },
-      { id: 'vishuddha', name: 'Višuddha (Krční)', color: '#4ea8de', mantra: 'HAM', element: 'Éter', meaning: 'Pravdivé vyjádření, komunikace.', poses: ['sirsasana'] },
-      { id: 'ajna', name: 'Ádžňá (Třetí oko)', color: '#4361ee', mantra: 'OM', element: 'Světlo', meaning: 'Intuice, vhled, jasnost mysli.', poses: ['sirsasana'] },
-      { id: 'sahasrara', name: 'Sahasrára (Korunní)', color: '#9d4edd', mantra: 'ticho / OM', element: 'Vědomí', meaning: 'Jednota, transcendence.', poses: ['sirsasana'] }
+      {id:'muladhara', name:'Múládhára (Kořenová)', color:'#d62828', mantra:'LAM', element:'Země', loc:'Pánevní dno', bal:'Pocit bezpečí, stabilita, klid.', imbal:'Úzkost, nejistota, únava.', affirm:'Jsem v bezpečí a pevně ukotven.', poses:['tadasana','virabhadrasanaA']},
+      {id:'svadhisthana', name:'Svádhišthána (Sakrální)', color:'#f77f00', mantra:'VAM', element:'Voda', loc:'Podbřišek', bal:'Tvořivost, radost, zdravé emoce.', imbal:'Ztuhlost, potlačené emoce.', affirm:'Plynu s životem a přijímám změnu.', poses:['baddhakonasana','janusirsasanaA']},
+      {id:'manipura', name:'Manipúra (Solar plexus)', color:'#fcbf49', mantra:'RAM', element:'Oheň', loc:'Nad pupkem', bal:'Sebevědomí, vůle, vitalita.', imbal:'Nerozhodnost nebo vztek.', affirm:'Mám v sobě vnitřní sílu a odvahu.', poses:['navasana','dhanurasana']},
+      {id:'anahata', name:'Anáhata (Srdeční)', color:'#52b788', mantra:'YAM', element:'Vzduch', loc:'Střed hrudníku', bal:'Soucit, láska, odpuštění.', imbal:'Uzavřenost, smutek.', affirm:'Otevírám své srdce lásce a míru.', poses:['bhujangasana','ustrasana']},
+      {id:'vishuddha', name:'Višuddha (Krční)', color:'#4ea8de', mantra:'HAM', element:'Éter', loc:'Hrdlo', bal:'Pravdivá a jasná komunikace.', imbal:'Strach mluvit, napětí v šíji.', affirm:'Vyjadřuji svou pravdu s klidem.', poses:['salambasarvangasana','halasana']},
+      {id:'ajna', name:'Ádžňá (Třetí oko)', color:'#4361ee', mantra:'OM', element:'Světlo', loc:'Mezi obočím', bal:'Intuice, soustředění, vhled.', imbal:'Zmatek, přetížená mysl.', affirm:'Důvěřuji své intuici a jasnému vidění.', poses:['balasana','sirsasana']},
+      {id:'sahasrara', name:'Sahasrára (Korunní)', color:'#9d4edd', mantra:'OM / ticho', element:'Vědomí', loc:'Temeno hlavy', bal:'Jednota, hluboký vnitřní mír.', imbal:'Odpojení, cynismus.', affirm:'Jsem v souladu s celým vesmírem.', poses:['sirsasana','savasana']}
     ];
 
     const LIMBS = [
-      { name: '1. Jama (Yama)', items: ['Ahimsá (nenásilí)', 'Satja (pravdivost)', 'Astéja (nekradení)', 'Brahmačárja (střídmost)', 'Aparigraha (nelpění)'] },
-      { name: '2. Nijama (Niyama)', items: ['Šauča (čistota)', 'Santóša (spokojenost)', 'Tapas (disciplína)', 'Svádjhjája (sebepoznání)', 'Íšvarapranidhána (odevzdání)'] },
-      { name: '3. Ásana', items: ['Pevná a pohodlná pozice těla.'] },
-      { name: '4. Pránájáma', items: ['Vědomé řízení dechu a životní energie.'] },
-      { name: '5. Pratjáhára', items: ['Stažené smysly dovnitř.'] },
-      { name: '6. Dháraná', items: ['Soustředění mysli na jeden bod (např. Trátaka).'] },
-      { name: '7. Dhjána', items: ['Nepřerušená meditace.'] },
-      { name: '8. Samádhi', items: ['Stav úplného sjednocení.'] }
+      {name:'1. Jama (Yama) — Etické zásady', items:['Ahimsá — nenásilí v činech, slovech i myšlenkách','Satja — pravdivost a upřímnost','Astéja — nekradení a respekt k druhým','Brahmačárja — střídmost a vědomé zacházení s energií','Aparigraha — nelpění a jednoduchost']},
+      {name:'2. Nijama (Niyama) — Osobní disciplíny', items:['Šauča — čistota těla, mysli i prostředí','Santóša — spokojenost s přítomným okamžikem','Tapas — vytrvalá praxe a disciplína','Svádjhjája — studium textů a sebepoznání','Íšvarapranidhána — odevzdání výsledků vyššímu řádu']},
+      {name:'3. Ásana', items:['Sthira sukham ásanam — pozice má být pevná a zároveň pohodlná.','Slouží k pročištění těla a přípravě na meditaci.']},
+      {name:'4. Pránájáma', items:['Vědomé rozšíření a zklidnění dechu i životní energie (prány).','Propojuje hrubé tělo s jemnou myslí.']},
+      {name:'5. Pratjáhára', items:['Stažené smysly od vnějších podnětů dovnitř.','Most mezi vnější a vnitřní praxí jógy.']},
+      {name:'6. Dháraná', items:['Jednobodová koncentrace mysli (např. na dech, mantru nebo plamen Trátaky).']},
+      {name:'7. Dhjána', items:['Nepřerušený, klidný tok pozornosti — hluboká meditace bez úsilí.']},
+      {name:'8. Samádhi', items:['Stav úplného pohlcení a sjednocení pozorujícího s pozorovaným.']}
     ];
 
     const BASE_QUOTES = [
-      { author: 'Pataňdžali (Jóga sútry 1.2)', text: 'Jóga je zastavení neklidných pohybů mysli.' },
-      { author: 'Bhagavadgíta (2.48)', text: 'Vyrovnanost mysli se nazývá jóga.' },
-      { author: 'B. K. S. Iyengar', text: 'Jóga nás učí léčit to, co nemusí být snášeno, a snášet to, co nemůže být vyléčeno.' },
-      { author: 'Svámí Vivékánanda', text: 'Všechna síla je uvnitř tebe; můžeš dokázat cokoli a vše.' }
+      {author:'Pataňdžali — Jóga sútry', text:'Jóga je zastavení neklidných pohybů mysli. (1.2)'},
+      {author:'Pataňdžali — Jóga sútry', text:'Pak pozorovatel spočívá ve své vlastní přirozenosti. (1.3)'},
+      {author:'Pataňdžali — Jóga sútry', text:'Pozice má být pevná a zároveň pohodlná. (2.46)'},
+      {author:'Pataňdžali — Jóga sútry', text:'Cvičení se stává pevným, když je prováděno dlouhodobě, nepřerušeně a s oddaností. (1.14)'},
+      {author:'Pataňdžali — Jóga sútry', text:'V přítomnosti toho, kdo je upevněn v nenásilí, mizí nepřátelství. (2.35)'},
+      {author:'Pataňdžali — Jóga sútry', text:'Ze spokojenosti pramení nejvyšší štěstí. (2.42)'},
+      {author:'Bhagavadgíta', text:'Vyrovnanost mysli se nazývá jóga. (2.48)'},
+      {author:'Bhagavadgíta', text:'Jóga je dovednost v konání. (2.50)'},
+      {author:'Bhagavadgíta', text:'Máš právo na konání, nikoli na jeho plody. (2.47)'},
+      {author:'Bhagavadgíta', text:'Mysl je neklidná, ale lze ji ovládnout cvičením a odpoutaností. (6.35)'},
+      {author:'Hatha Yoga Pradipika', text:'Když je dech neklidný, mysl je neklidná. Když je dech klidný, mysl je klidná.'},
+      {author:'Hatha Yoga Pradipika', text:'Úspěchu v józe dosáhne každý, kdo vytrvale cvičí — mladý, starý i slabý.'},
+      {author:'B. K. S. Iyengar', text:'Jóga je světlo, které jednou rozsvícené nikdy nezhasne.'},
+      {author:'B. K. S. Iyengar', text:'Dělejte svou praxi a všechno přijde — tělo je váš chrám.'},
+      {author:'Sri K. Pattabhi Jois', text:'Praxe, praxe, a všechno přijde.'},
+      {author:'T. Krišnamáčárja', text:'Dokážeš-li dýchat, dokážeš cvičit jógu.'},
+      {author:'Svámí Vivékánanda', text:'Všechna síla je uvnitř tebe; můžeš dokázat cokoli a vše.'},
+      {author:'Svámí Vivékánanda', text:'Vstaň, probuď se a nezastavuj se, dokud nedosáhneš cíle.'},
+      {author:'Paramahansa Jógánanda', text:'Klidná mysl přináší vnitřní sílu a sebevědomí.'},
+      {author:'Ramana Maharši', text:'Ticho je nejvyšší řečí.'},
+      {author:'Ádi Šankaráčárja', text:'Vědomí je tvoje pravá podstata, čistá a nedotčená.'},
+      {author:'Upanišady', text:'Veď mě od neskutečného ke skutečnému, od temnoty ke světlu.'},
+      {author:'Upanišady', text:'Jaká je tvá hluboká touha, taková je tvá vůle; jaká je tvá vůle, takový je tvůj čin.'},
+      {author:'Rámájana', text:'Pravda je nejvyšší dharmou.'}
     ];
 
-    function allQuotes() {
-      return [...BASE_QUOTES, ...state.customQuotes];
-    }
+    function allQuotes() { return [...BASE_QUOTES, ...state.customQuotes]; }
 
-    // --- JEDNODUCHÁ SVG SILUETA ÁSANY ---
-    function poseSvg(id) {
-      return `
-        <svg class="pose-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
-          <line x1="20" y1="106" x2="160" y2="106" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
-          <line x1="90" y1="16" x2="90" y2="104" class="spine-axis" stroke-width="1.5"/>
-          <circle cx="90" cy="24" r="9" fill="var(--accent)"/>
-          <line x1="90" y1="33" x2="90" y2="70" stroke="var(--text)" stroke-width="6" stroke-linecap="round"/>
-          <line x1="90" y1="44" x2="64" y2="62" stroke="var(--accent-2)" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="90" y1="44" x2="116" y2="62" stroke="var(--accent-2)" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="90" y1="70" x2="76" y2="102" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
-          <line x1="90" y1="70" x2="104" y2="102" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    // --- MODÁL ---
     function openModal(title, html) {
       document.getElementById('modalTitle').textContent = title;
       document.getElementById('modalBody').innerHTML = html;
       document.getElementById('modalBackdrop').classList.add('open');
     }
-    function closeModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
     document.getElementById('modalClose').onclick = closeModal;
-    document.getElementById('modalBackdrop').onclick = (e) => {
-      if (e.target.id === 'modalBackdrop') closeModal();
-    };
+    document.getElementById('modalBackdrop').onclick = e => { if (e.target.id === 'modalBackdrop') closeModal(); };
 
-    // --- RENDER ---
     function render() {
       const app = document.getElementById('app');
-      document.querySelectorAll('#tabBar button').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === state.tab);
-      });
+      document.querySelectorAll('#tabBar button').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
 
       if (state.tab === 'sequences') {
         const qs = allQuotes();
@@ -306,9 +481,17 @@
             <p style="font-size:1.05rem; margin:6px 0 10px;">„${q.text}“</p>
             <button onclick="state.quoteIndex++; render();">Další moudro</button>
           </div>
+          <h2 class="section-title">Přednastavené sestavy</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <button class="primary" onclick="startPreset('short')">Rychlá (15 min)</button>
+            <button class="primary" onclick="startPreset('mid')">Klasická (30 min)</button>
+            <button class="primary" onclick="startPreset('long')">Aštánga tok (45 min)</button>
+          </div>
           <h2 class="section-title">Vlastní sestava (${state.customSequence.length})</h2>
           <div class="row" style="margin-bottom:12px;">
+            <button onclick="startCustomMat()">Spustit podložku</button>
             <button onclick="openJsonExport()">Export / Import JSON</button>
+            <button onclick="state.customSequence=[]; localStorage.setItem('joga_custom_seq','[]'); render();">Vyčistit</button>
           </div>
           <div class="grid">
             ${state.customSequence.length === 0
@@ -316,38 +499,56 @@
               : state.customSequence.map(id => {
                   const a = ASANAS.find(x => x.id === id);
                   if (!a) return '';
-                  return `<div class="card">${poseSvg(a.id)}<strong>${a.cs}</strong><div class="muted">${a.sanskrit}</div></div>`;
+                  return `<div class="card clickable" onclick="showAsana('${a.id}')">${silhouetteTemplate(a.t)}<strong>${state.lang==='cs'?a.cs:a.en}</strong><div class="muted">${a.sanskrit}</div></div>`;
                 }).join('')}
           </div>
         `;
       } else if (state.tab === 'asanas') {
+        const filtered = ASANAS.filter(a => {
+          const okS = state.asanaSeries === 'all' || a.series === state.asanaSeries;
+          const q = state.asanaSearch.toLowerCase();
+          const okQ = !q || a.cs.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.sanskrit.toLowerCase().includes(q);
+          return okS && okQ;
+        });
         app.innerHTML = `
-          <h2 class="section-title">Ásany (${ASANAS.length})</h2>
+          <div class="row" style="margin-bottom:12px;">
+            <select onchange="state.asanaSeries=this.value; render();">
+              <option value="all" ${state.asanaSeries==='all'?'selected':''}>Všechny série (${ASANAS.length})</option>
+              <option value="Hatha" ${state.asanaSeries==='Hatha'?'selected':''}>Hatha Yoga Pradipika &amp; základy</option>
+              <option value="Aštánga 1" ${state.asanaSeries==='Aštánga 1'?'selected':''}>Aštánga 1. série (Yoga Chikitsa)</option>
+              <option value="Aštánga 2" ${state.asanaSeries==='Aštánga 2'?'selected':''}>Aštánga 2. série (Nadi Shodhana)</option>
+            </select>
+            <input placeholder="Hledat ásanu / sanskrt..." value="${state.asanaSearch}" oninput="state.asanaSearch=this.value; render();" />
+          </div>
           <div class="grid">
-            ${ASANAS.map(a => `
+            ${filtered.map(a => `
               <div class="card clickable" onclick="showAsana('${a.id}')">
-                ${poseSvg(a.id)}
-                <strong>${state.lang === 'cs' ? a.cs : a.en}</strong>
+                ${silhouetteTemplate(a.t)}
+                <strong>${state.lang==='cs'?a.cs:a.en}</strong>
                 <div class="muted">${a.sanskrit}</div>
-                <span class="pill">${a.series}</span>
-                <div style="margin-top:8px;">
-                  <button onclick="event.stopPropagation(); addToSeq('${a.id}')">+ Do sestavy</button>
-                </div>
+                <div><span class="pill">${a.series}</span></div>
+                <button style="margin-top:auto;" onclick="event.stopPropagation(); addToSeq('${a.id}')">+ Do sestavy</button>
               </div>
             `).join('')}
           </div>
         `;
       } else if (state.tab === 'pranayama') {
         app.innerHTML = `
-          <h2 class="section-title">Pránájáma techniky</h2>
+          <h2 class="section-title">Pránájáma techniky (${PRANAYAMA.length})</h2>
           <div class="grid">
-            ${PRANAYAMA.map(p => `
+            ${PRANAYAMA.map((p, i) => `
               <div class="card">
                 <strong>${p.name}</strong>
                 <div><span class="pill">Poměr: ${p.ratio}</span></div>
                 <p class="muted">${p.desc}</p>
+                <button onclick="startBreath(${i})">Spustit průvodce</button>
               </div>
             `).join('')}
+          </div>
+          <div class="breath-box">
+            <strong id="breathLabel">Vyber techniku výše</strong>
+            <div class="breath-circle" id="breathCircle">•</div>
+            <button onclick="stopBreath()">Zastavit dech</button>
           </div>
           <h2 class="section-title">Trátaka — koncentrace na svíčku</h2>
           <div class="row">
@@ -364,19 +565,43 @@
         `;
       } else if (state.tab === 'mudras') {
         app.innerHTML = `
-          <h2 class="section-title">Mudry, Božstva &amp; Symboly</h2>
-          <div class="card muted">
-            V plné verzi vygenerované přes Preview najdeš všech 6 muder, 12 hinduistických božstev a 8 symbolů jógy s vlastními SVG a detailními modály.
+          <h2 class="section-title">Mudry (${MUDRAS.length})</h2>
+          <div class="grid">
+            ${MUDRAS.map((m,i) => `
+              <div class="card clickable" onclick="openModal('${m.name} (${m.sanskrit})', '<p style=\\'font-size:2rem;text-align:center;\\'>${m.sym}</p><p>${m.desc}</p>')">
+                <div style="font-size:2rem; text-align:center;">${m.sym}</div>
+                <strong>${m.name}</strong>
+                <div class="muted">${m.sanskrit}</div>
+              </div>
+            `).join('')}
+          </div>
+          <h2 class="section-title">Hinduistická božstva (${DEITIES.length})</h2>
+          <div class="grid">
+            ${DEITIES.map(d => `
+              <div class="card clickable" style="border-top:4px solid ${d.color}" onclick="openModal('${d.name} — ${d.role}', '<p><strong>Mantra:</strong> ${d.mantra}</p><p>${d.desc}</p>')">
+                <strong>${d.name}</strong>
+                <div class="muted">${d.role}</div>
+              </div>
+            `).join('')}
+          </div>
+          <h2 class="section-title">Symboly jógy (${SYMBOLS.length})</h2>
+          <div class="grid">
+            ${SYMBOLS.map(s => `
+              <div class="card clickable" onclick="openModal('${s.name}', '<p style=\\'font-size:2.4rem;text-align:center;\\'>${s.glyph}</p><p>${s.desc}</p>')">
+                <div style="font-size:2.2rem; text-align:center; color:var(--accent);">${s.glyph}</div>
+                <strong>${s.name}</strong>
+              </div>
+            `).join('')}
           </div>
         `;
       } else if (state.tab === 'philosophy') {
         const authors = ['all', ...new Set(allQuotes().map(q => q.author))];
         const filtered = allQuotes().filter(q => {
           const okA = state.quoteAuthor === 'all' || q.author === state.quoteAuthor;
-          const okS = !state.quoteSearch || q.text.toLowerCase().includes(state.quoteSearch.toLowerCase()) || q.author.toLowerCase().includes(state.quoteSearch.toLowerCase());
+          const s = state.quoteSearch.toLowerCase();
+          const okS = !s || q.text.toLowerCase().includes(s) || q.author.toLowerCase().includes(s);
           return okA && okS;
         });
-
         app.innerHTML = `
           <h2 class="section-title">7 čaker (klikni pro detail)</h2>
           <div class="grid">
@@ -387,19 +612,17 @@
               </div>
             `).join('')}
           </div>
-
           <h2 class="section-title">8 stupňů Aštángy</h2>
           <div class="grid">
             ${LIMBS.map(l => `
               <div class="card">
                 <strong>${l.name}</strong>
-                <ul style="padding-left:18px; margin:8px 0 0;">
+                <ul style="padding-left:18px; margin:6px 0 0;">
                   ${l.items.map(i => `<li class="muted">${i}</li>`).join('')}
                 </ul>
               </div>
             `).join('')}
           </div>
-
           <h2 class="section-title">Jóga sútry &amp; moudra (${filtered.length})</h2>
           <div class="row" style="margin-bottom:10px;">
             <select onchange="state.quoteAuthor=this.value; render();">
@@ -411,7 +634,7 @@
           <div class="grid">
             ${filtered.map(q => `
               <div class="card">
-                <div class="muted" style="margin-bottom:4px;">${q.author}</div>
+                <div class="muted">${q.author}</div>
                 <div>„${q.text}“</div>
               </div>
             `).join('')}
@@ -420,11 +643,15 @@
       }
     }
 
-    // --- AKCE ---
     function showAsana(id) {
       const a = ASANAS.find(x => x.id === id);
       if (!a) return;
-      openModal(`${a.cs} (${a.sanskrit})`, `${poseSvg(a.id)}<p>${a.stepsCs}</p>`);
+      openModal(`${state.lang==='cs'?a.cs:a.en} (${a.sanskrit})`, `${silhouetteTemplate(a.t)}<p><strong>Série:</strong> ${a.series}</p><p>${a.d}</p><button class="primary" onclick="addToSeq('${a.id}'); closeModal();">+ Přidat do sestavy</button>`);
+    }
+    function showChakra(id) {
+      const c = CHAKRAS.find(x => x.id === id);
+      if (!c) return;
+      openModal(c.name, `<p><strong>Umístění:</strong> ${c.loc} • <strong>Živel:</strong> ${c.element} • <strong>Bídža mantra:</strong> ${c.mantra}</p><p><strong>Rovnováha:</strong> ${c.bal}</p><p><strong>Nerovnováha:</strong> ${c.imbal}</p><p><strong>Afirmace:</strong> „${c.affirm}“</p>`);
     }
     function addToSeq(id) {
       if (!state.customSequence.includes(id)) {
@@ -433,15 +660,9 @@
       }
       render();
     }
-    function showChakra(id) {
-      const c = CHAKRAS.find(x => x.id === id);
-      if (!c) return;
-      openModal(c.name, `<p><strong>Mantra:</strong> ${c.mantra}</p><p><strong>Živel:</strong> ${c.element}</p><p>${c.meaning}</p>`);
-    }
     function openJsonExport() {
-      const json = JSON.stringify(state.customSequence, null, 2);
       openModal('Export / Import sestavy (JSON)', `
-        <textarea id="seqJson" rows="6" style="width:100%">${json}</textarea>
+        <textarea id="seqJson" rows="6" style="width:100%">${JSON.stringify(state.customSequence, null, 2)}</textarea>
         <div class="row" style="margin-top:8px;">
           <button onclick="importSeq('merge')">Sloučit</button>
           <button onclick="importSeq('replace')">Přepsat</button>
@@ -473,49 +694,109 @@
         closeModal(); render();
       } catch (e) {}
     }
+
+    function stopBreath() {
+      if (state.breathTimer) clearInterval(state.breathTimer);
+      state.breathTimer = null;
+    }
+    function startBreath(idx) {
+      stopBreath();
+      const p = PRANAYAMA[idx];
+      const phases = ['Nádech', 'Zádrž', 'Výdech', 'Prázdná zádrž'];
+      let pi = 0;
+      let rem = p.cycle[0];
+      const tick = () => {
+        while (p.cycle[pi] === 0) pi = (pi + 1) % 4;
+        const lbl = document.getElementById('breathLabel');
+        const cir = document.getElementById('breathCircle');
+        if (lbl) lbl.textContent = `${p.name} — ${phases[pi]}`;
+        if (cir) {
+          cir.textContent = rem;
+          cir.style.transform = pi === 0 || pi === 1 ? 'scale(1.22)' : 'scale(0.88)';
+        }
+        rem--;
+        if (rem < 1) {
+          pi = (pi + 1) % 4;
+          while (p.cycle[pi] === 0) pi = (pi + 1) % 4;
+          rem = p.cycle[pi];
+        }
+      };
+      tick();
+      state.breathTimer = setInterval(tick, 1000);
+    }
     function startTratka(sec) {
       stopTratka();
       playGong();
       state.tratkaRemaining = sec;
-      const update = () => {
+      const upd = () => {
         const el = document.getElementById('tratkaTime');
-        const m = String(Math.floor(state.tratkaRemaining / 60)).padStart(2, '0');
-        const s = String(state.tratkaRemaining % 60).padStart(2, '0');
-        if (el) el.textContent = `${m}:${s}`;
+        if (el) el.textContent = `${String(Math.floor(state.tratkaRemaining/60)).padStart(2,'0')}:${String(state.tratkaRemaining%60).padStart(2,'0')}`;
       };
-      update();
+      upd();
       state.tratkaTimer = setInterval(() => {
         state.tratkaRemaining--;
-        update();
-        if (state.tratkaRemaining <= 0) {
-          stopTratka();
+        upd();
+        if (state.tratkaRemaining <= 0) { stopTratka(); playGong(); }
+      }, 1000);
+    }
+    function stopTratka() { if (state.tratkaTimer) clearInterval(state.tratkaTimer); state.tratkaTimer = null; }
+
+    function startPreset(type) {
+      const list = type === 'short'
+        ? ['tadasana','adhomukha','virabhadrasanaA','virabhadrasanaB','savasana']
+        : type === 'mid'
+        ? ['tadasana','padangusthasana','utthitatrikonasana','virabhadrasanaA','adhomukha','bhujangasana','dhanurasana','paschimottanasana_h','savasana']
+        : ['tadasana','utthitatrikonasana','parivrttatrikonasana','utthitaparsvakonasana','virabhadrasanaA','virabhadrasanaB','navasana','salambasarvangasana','sirsasana','savasana'];
+      launchMat(list);
+    }
+    function startCustomMat() {
+      if (!state.customSequence.length) return;
+      launchMat(state.customSequence);
+    }
+    function launchMat(ids) {
+      state.matList = ids.map(id => ASANAS.find(x => x.id === id)).filter(Boolean);
+      if (!state.matList.length) return;
+      state.matIdx = 0; state.matSec = 30; state.matPaused = false;
+      document.getElementById('matOverlay').classList.add('open');
+      playGong();
+      renderMat();
+      if (state.matTimer) clearInterval(state.matTimer);
+      state.matTimer = setInterval(() => {
+        if (state.matPaused) return;
+        state.matSec--;
+        if (state.matSec <= 0) {
           playGong();
+          if (state.matIdx < state.matList.length - 1) { state.matIdx++; state.matSec = 30; renderMat(); }
+          else closeMat();
+        } else {
+          document.getElementById('matTimer').textContent = `00:${String(state.matSec).padStart(2,'0')}`;
         }
       }, 1000);
     }
-    function stopTratka() {
-      if (state.tratkaTimer) clearInterval(state.tratkaTimer);
-      state.tratkaTimer = null;
+    function renderMat() {
+      const a = state.matList[state.matIdx];
+      document.getElementById('matCounter').textContent = `${state.matIdx+1} / ${state.matList.length}`;
+      document.getElementById('matTitle').textContent = state.lang === 'cs' ? a.cs : a.en;
+      document.getElementById('matSanskrit').textContent = a.sanskrit;
+      document.getElementById('matSvg').innerHTML = silhouetteTemplate(a.t);
+      document.getElementById('matDesc').textContent = a.d;
+      document.getElementById('matTimer').textContent = `00:${String(state.matSec).padStart(2,'0')}`;
+      document.getElementById('matPauseBtn').textContent = state.matPaused ? 'Pokračovat' : 'Pauza';
     }
+    function matTogglePause() { state.matPaused = !state.matPaused; renderMat(); }
+    function matPrev() { if (state.matIdx > 0) { state.matIdx--; state.matSec = 30; renderMat(); } }
+    function matNext() { if (state.matIdx < state.matList.length - 1) { state.matIdx++; state.matSec = 30; renderMat(); } }
+    function closeMat() { if (state.matTimer) clearInterval(state.matTimer); state.matTimer = null; document.getElementById('matOverlay').classList.remove('open'); }
 
-    // --- HLAVIČKA & HODINY ---
-    document.querySelectorAll('#tabBar button').forEach(btn => {
-      btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
-    });
+    document.querySelectorAll('#tabBar button').forEach(b => { b.onclick = () => { state.tab = b.dataset.tab; render(); }; });
     document.getElementById('gongBtn').onclick = playGong;
     document.getElementById('themeBtn').onclick = () => {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       localStorage.setItem('joga_theme', state.theme);
       document.documentElement.setAttribute('data-theme', state.theme);
     };
-    document.getElementById('langBtn').onclick = () => {
-      state.lang = state.lang === 'cs' ? 'en' : 'cs';
-      render();
-    };
-    setInterval(() => {
-      document.getElementById('liveClock').textContent = new Date().toLocaleString('cs-CZ');
-    }, 1000);
-
+    document.getElementById('langBtn').onclick = () => { state.lang = state.lang === 'cs' ? 'en' : 'cs'; render(); };
+    setInterval(() => { document.getElementById('liveClock').textContent = new Date().toLocaleString('cs-CZ'); }, 1000);
     render();
   </script>
 </body>
