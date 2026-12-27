@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jóga Cesta — Offline Studio</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --card: #171d26;
+      --card-2: #1f2733;
+      --text: #e8eef5;
+      --muted: #9aa7b8;
+      --accent: #e09f3e;
+      --accent-2: #4ea8de;
+      --border: #2a3444;
+      --danger: #e76f51;
+      --ok: #52b788;
+    }
+    [data-theme="light"] {
+      --bg: #f6f3ee;
+      --card: #ffffff;
+      --card-2: #efe9e0;
+      --text: #1f242c;
+      --muted: #5c6573;
+      --accent: #b87414;
+      --accent-2: #1d6fa5;
+      --border: #dfd6c8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .hdr-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+    .clock { font-size: 0.85rem; color: var(--muted); }
+    .hdr-nav {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    }
+    .tabs, .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600;
+    }
+    main { max-width: 1120px; margin: 0 auto; padding: 16px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card.clickable { cursor: pointer; transition: transform .12s, border-color .12s; }
+    .card.clickable:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .pill {
+      display: inline-block; font-size: 0.75rem; padding: 2px 8px;
+      border-radius: 999px; background: var(--card-2); border: 1px solid var(--border);
+      margin: 2px 4px 2px 0;
+    }
+    .quote-banner {
+      border-left: 4px solid var(--accent);
+      background: var(--card);
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .pose-svg { width: 100%; height: 140px; display: block; margin-bottom: 8px; }
+    .spine-axis { stroke: rgba(255,255,255,0.18); stroke-dasharray: 4 4; }
+    [data-theme="light"] .spine-axis { stroke: rgba(0,0,0,0.18); }
+
+    /* Trátaka (candle gazing) */
+    .candle-stage {
+      background: #050608;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      margin-top: 12px;
+    }
+    .flame {
+      width: 24px; height: 54px;
+      background: radial-gradient(circle at 50% 70%, #fff7d6 0%, #ffb703 45%, #fb8500 80%, transparent 100%);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      box-shadow: 0 0 28px 8px rgba(255, 183, 3, 0.45);
+      animation: flicker 1.6s infinite ease-in-out alternate;
+    }
+    .candle-body {
+      width: 28px; height: 70px;
+      background: linear-gradient(to right, #d6ccc2, #f5ebe0, #d6ccc2);
+      border-radius: 4px;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1, 1) rotate(-1deg); opacity: .92; }
+      50% { transform: scale(1.04, 1.08) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(0.96, 0.94) rotate(-0.5deg); opacity: .88; }
+    }
+
+    /* Modál */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; max-width: 640px; width: 100%;
+      max-height: 88vh; overflow: auto; padding: 18px;
+    }
+    .modal-hdr {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-title { margin: 20px 0 10px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-top">
+      <div class="brand">Jóga Cesta</div>
+      <div class="clock" id="liveClock"></div>
+    </div>
+    <div class="hdr-nav">
+      <div class="tabs" id="tabBar">
+        <button data-tab="sequences" class="active">Sestavy</button>
+        <button data-tab="asanas">Ásany</button>
+        <button data-tab="pranayama">Pránájáma &amp; Trátaka</button>
+        <button data-tab="mudras">Mudry, Božstva &amp; Symboly</button>
+        <button data-tab="philosophy">Filozofie</button>
+      </div>
+      <div class="controls">
+        <button id="gongBtn" title="Gong">Gong</button>
+        <button id="themeBtn" title="Přepnout motiv">Motiv</button>
+        <button id="langBtn" title="Přepnout jazyk">CS / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-hdr">
+        <h3 id="modalTitle" style="margin:0"></h3>
+        <button id="modalClose">Zavřít</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- STAV APLIKACE ---
+    const state = {
+      tab: 'sequences',
+      lang: 'cs',
+      theme: localStorage.getItem('joga_theme') || 'dark',
+      quoteIndex: 0,
+      quoteAuthor: 'all',
+      quoteSearch: '',
+      customSequence: JSON.parse(localStorage.getItem('joga_custom_seq') || '[]'),
+      customQuotes: JSON.parse(localStorage.getItem('joga_custom_quotes') || '[]'),
+      pranayamaTimer: null,
+      tratkaTimer: null,
+      tratkaRemaining: 0
+    };
+    document.documentElement.setAttribute('data-theme', state.theme);
+
+    // --- ZVUK GONGU (Web Audio API, bez externích souborů) ---
+    function playGong() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        [110, 165, 220].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.18 / (i + 1), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 3.3);
+        });
+      } catch (e) {}
+    }
+
+    // --- UKÁZKOVÁ DATA (v plné verzi všech 31 ásan, 12 božstev, 8 symbolů, 60+ citátů) ---
+    const ASANAS = [
+      { id: 'tadasana', cs: 'Hora', en: 'Mountain Pose', sanskrit: 'Tádásana', series: 'Hatha', stepsCs: 'Postav se rovně, chodidla paralelně, aktivuj nohy a vytáhni temeno hlavy vzhůru.' },
+      { id: 'adhoMukha', cs: 'Pes hlavou dolů', en: 'Downward Dog', sanskrit: 'Adho Mukha Švánásana', series: 'Aštánga 1', stepsCs: 'Dlaně na šířku ramen, boky vzhůru a vzad, protáhni páteř.' },
+      { id: 'virabhadrasanaA', cs: 'Bojovník I', en: 'Warrior I', sanskrit: 'Vírabhadrásana A', series: 'Aštánga 1', stepsCs: 'Přední koleno nad kotník, zadní noha propnutá, paže vzhůru.' },
+      { id: 'sirsasana', cs: 'Stoj na hlavě', en: 'Headstand', sanskrit: 'Šíršásana', series: 'Aštánga 1', stepsCs: 'Pevný základ předloktí, aktivní střed těla, pomalu zvedej nohy vzhůru.' }
+    ];
+
+    const PRANAYAMA = [
+      { id: 'sama', name: 'Sama Vritti', ratio: '4 - 4 - 4 - 4', desc: 'Rovnoměrný dech se zádrží po nádechu i po výdechu.' },
+      { id: 'nadi', name: 'Nádí Šódhana', ratio: '4 - 4 - 8 - 0', desc: 'Střídavé dýchání nosními dírkami se zádrží po nádechu.' },
+      { id: 'ujjayi', name: 'Udždžájí', ratio: '5 - 0 - 5 - 0', desc: 'Vítězný dech s jemným zúžením hlasivkové štěrbiny.' },
+      { id: 'kumbhaka', name: 'Antar Kumbhaka', ratio: '4 - 8 - 6 - 0', desc: 'Hluboká zádrž dechu po nádechu.' }
+    ];
+
+    const CHAKRAS = [
+      { id: 'muladhara', name: 'Múládhára (Kořenová)', color: '#d62828', mantra: 'LAM', element: 'Země', meaning: 'Stabilita, bezpečí, uzemnění.', poses: ['tadasana'] },
+      { id: 'svadhisthana', name: 'Svádhišthána (Sakrální)', color: '#f77f00', mantra: 'VAM', element: 'Voda', meaning: 'Tvořivost, plynulost, emoce.', poses: ['virabhadrasanaA'] },
+      { id: 'manipura', name: 'Manipúra (Solar plexus)', color: '#fcbf49', mantra: 'RAM', element: 'Oheň', meaning: 'Síla vůle, sebedůvěra, transformace.', poses: ['adhoMukha'] },
+      { id: 'anahata', name: 'Anáhata (Srdeční)', color: '#52b788', mantra: 'YAM', element: 'Vzduch', meaning: 'Soucit, láska, rovnováha.', poses: ['tadasana'] },
+      { id: 'vishuddha', name: 'Višuddha (Krční)', color: '#4ea8de', mantra: 'HAM', element: 'Éter', meaning: 'Pravdivé vyjádření, komunikace.', poses: ['sirsasana'] },
+      { id: 'ajna', name: 'Ádžňá (Třetí oko)', color: '#4361ee', mantra: 'OM', element: 'Světlo', meaning: 'Intuice, vhled, jasnost mysli.', poses: ['sirsasana'] },
+      { id: 'sahasrara', name: 'Sahasrára (Korunní)', color: '#9d4edd', mantra: 'ticho / OM', element: 'Vědomí', meaning: 'Jednota, transcendence.', poses: ['sirsasana'] }
+    ];
+
+    const LIMBS = [
+      { name: '1. Jama (Yama)', items: ['Ahimsá (nenásilí)', 'Satja (pravdivost)', 'Astéja (nekradení)', 'Brahmačárja (střídmost)', 'Aparigraha (nelpění)'] },
+      { name: '2. Nijama (Niyama)', items: ['Šauča (čistota)', 'Santóša (spokojenost)', 'Tapas (disciplína)', 'Svádjhjája (sebepoznání)', 'Íšvarapranidhána (odevzdání)'] },
+      { name: '3. Ásana', items: ['Pevná a pohodlná pozice těla.'] },
+      { name: '4. Pránájáma', items: ['Vědomé řízení dechu a životní energie.'] },
+      { name: '5. Pratjáhára', items: ['Stažené smysly dovnitř.'] },
+      { name: '6. Dháraná', items: ['Soustředění mysli na jeden bod (např. Trátaka).'] },
+      { name: '7. Dhjána', items: ['Nepřerušená meditace.'] },
+      { name: '8. Samádhi', items: ['Stav úplného sjednocení.'] }
+    ];
+
+    const BASE_QUOTES = [
+      { author: 'Pataňdžali (Jóga sútry 1.2)', text: 'Jóga je zastavení neklidných pohybů mysli.' },
+      { author: 'Bhagavadgíta (2.48)', text: 'Vyrovnanost mysli se nazývá jóga.' },
+      { author: 'B. K. S. Iyengar', text: 'Jóga nás učí léčit to, co nemusí být snášeno, a snášet to, co nemůže být vyléčeno.' },
+      { author: 'Svámí Vivékánanda', text: 'Všechna síla je uvnitř tebe; můžeš dokázat cokoli a vše.' }
+    ];
+
+    function allQuotes() {
+      return [...BASE_QUOTES, ...state.customQuotes];
+    }
+
+    // --- JEDNODUCHÁ SVG SILUETA ÁSANY ---
+    function poseSvg(id) {
+      return `
+        <svg class="pose-svg" viewBox="0 0 180 120" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="106" x2="160" y2="106" stroke="currentColor" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round"/>
+          <line x1="90" y1="16" x2="90" y2="104" class="spine-axis" stroke-width="1.5"/>
+          <circle cx="90" cy="24" r="9" fill="var(--accent)"/>
+          <line x1="90" y1="33" x2="90" y2="70" stroke="var(--text)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="90" y1="44" x2="64" y2="62" stroke="var(--accent-2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="90" y1="44" x2="116" y2="62" stroke="var(--accent-2)" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="90" y1="70" x2="76" y2="102" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
+          <line x1="90" y1="70" x2="104" y2="102" stroke="var(--text)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // --- MODÁL ---
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+    document.getElementById('modalClose').onclick = closeModal;
+    document.getElementById('modalBackdrop').onclick = (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    };
+
+    // --- RENDER ---
+    function render() {
+      const app = document.getElementById('app');
+      document.querySelectorAll('#tabBar button').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === state.tab);
+      });
+
+      if (state.tab === 'sequences') {
+        const qs = allQuotes();
+        const q = qs[state.quoteIndex % qs.length];
+        app.innerHTML = `
+          <div class="quote-banner">
+            <div class="muted">Moudro dne • ${q.author}</div>
+            <p style="font-size:1.05rem; margin:6px 0 10px;">„${q.text}“</p>
+            <button onclick="state.quoteIndex++; render();">Další moudro</button>
+          </div>
+          <h2 class="section-title">Vlastní sestava (${state.customSequence.length})</h2>
+          <div class="row" style="margin-bottom:12px;">
+            <button onclick="openJsonExport()">Export / Import JSON</button>
+          </div>
+          <div class="grid">
+            ${state.customSequence.length === 0
+              ? '<div class="card muted">Zatím prázdná. Přidej ásany v záložce Ásany.</div>'
+              : state.customSequence.map(id => {
+                  const a = ASANAS.find(x => x.id === id);
+                  if (!a) return '';
+                  return `<div class="card">${poseSvg(a.id)}<strong>${a.cs}</strong><div class="muted">${a.sanskrit}</div></div>`;
+                }).join('')}
+          </div>
+        `;
+      } else if (state.tab === 'asanas') {
+        app.innerHTML = `
+          <h2 class="section-title">Ásany (${ASANAS.length})</h2>
+          <div class="grid">
+            ${ASANAS.map(a => `
+              <div class="card clickable" onclick="showAsana('${a.id}')">
+                ${poseSvg(a.id)}
+                <strong>${state.lang === 'cs' ? a.cs : a.en}</strong>
+                <div class="muted">${a.sanskrit}</div>
+                <span class="pill">${a.series}</span>
+                <div style="margin-top:8px;">
+                  <button onclick="event.stopPropagation(); addToSeq('${a.id}')">+ Do sestavy</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.tab === 'pranayama') {
+        app.innerHTML = `
+          <h2 class="section-title">Pránájáma techniky</h2>
+          <div class="grid">
+            ${PRANAYAMA.map(p => `
+              <div class="card">
+                <strong>${p.name}</strong>
+                <div><span class="pill">Poměr: ${p.ratio}</span></div>
+                <p class="muted">${p.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+          <h2 class="section-title">Trátaka — koncentrace na svíčku</h2>
+          <div class="row">
+            <button onclick="startTratka(60)">1 min</button>
+            <button onclick="startTratka(180)">3 min</button>
+            <button onclick="startTratka(300)">5 min</button>
+            <button onclick="stopTratka()">Zastavit</button>
+            <strong id="tratkaTime" style="margin-left:8px;">00:00</strong>
+          </div>
+          <div class="candle-stage">
+            <div class="flame"></div>
+            <div class="candle-body"></div>
+          </div>
+        `;
+      } else if (state.tab === 'mudras') {
+        app.innerHTML = `
+          <h2 class="section-title">Mudry, Božstva &amp; Symboly</h2>
+          <div class="card muted">
+            V plné verzi vygenerované přes Preview najdeš všech 6 muder, 12 hinduistických božstev a 8 symbolů jógy s vlastními SVG a detailními modály.
+          </div>
+        `;
+      } else if (state.tab === 'philosophy') {
+        const authors = ['all', ...new Set(allQuotes().map(q => q.author))];
+        const filtered = allQuotes().filter(q => {
+          const okA = state.quoteAuthor === 'all' || q.author === state.quoteAuthor;
+          const okS = !state.quoteSearch || q.text.toLowerCase().includes(state.quoteSearch.toLowerCase()) || q.author.toLowerCase().includes(state.quoteSearch.toLowerCase());
+          return okA && okS;
+        });
+
+        app.innerHTML = `
+          <h2 class="section-title">7 čaker (klikni pro detail)</h2>
+          <div class="grid">
+            ${CHAKRAS.map(c => `
+              <div class="card clickable" style="border-left:5px solid ${c.color}" onclick="showChakra('${c.id}')">
+                <strong>${c.name}</strong>
+                <div class="muted">Mantra: ${c.mantra} • Živel: ${c.element}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <h2 class="section-title">8 stupňů Aštángy</h2>
+          <div class="grid">
+            ${LIMBS.map(l => `
+              <div class="card">
+                <strong>${l.name}</strong>
+                <ul style="padding-left:18px; margin:8px 0 0;">
+                  ${l.items.map(i => `<li class="muted">${i}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+
+          <h2 class="section-title">Jóga sútry &amp; moudra (${filtered.length})</h2>
+          <div class="row" style="margin-bottom:10px;">
+            <select onchange="state.quoteAuthor=this.value; render();">
+              ${authors.map(a => `<option value="${a}" ${state.quoteAuthor===a?'selected':''}>${a==='all'?'Všichni autoři':a}</option>`).join('')}
+            </select>
+            <input placeholder="Hledat v citátech..." value="${state.quoteSearch}" oninput="state.quoteSearch=this.value; render();" />
+            <button onclick="openQuoteImport()">Importovat JSON citáty</button>
+          </div>
+          <div class="grid">
+            ${filtered.map(q => `
+              <div class="card">
+                <div class="muted" style="margin-bottom:4px;">${q.author}</div>
+                <div>„${q.text}“</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // --- AKCE ---
+    function showAsana(id) {
+      const a = ASANAS.find(x => x.id === id);
+      if (!a) return;
+      openModal(`${a.cs} (${a.sanskrit})`, `${poseSvg(a.id)}<p>${a.stepsCs}</p>`);
+    }
+    function addToSeq(id) {
+      if (!state.customSequence.includes(id)) {
+        state.customSequence.push(id);
+        localStorage.setItem('joga_custom_seq', JSON.stringify(state.customSequence));
+      }
+      render();
+    }
+    function showChakra(id) {
+      const c = CHAKRAS.find(x => x.id === id);
+      if (!c) return;
+      openModal(c.name, `<p><strong>Mantra:</strong> ${c.mantra}</p><p><strong>Živel:</strong> ${c.element}</p><p>${c.meaning}</p>`);
+    }
+    function openJsonExport() {
+      const json = JSON.stringify(state.customSequence, null, 2);
+      openModal('Export / Import sestavy (JSON)', `
+        <textarea id="seqJson" rows="6" style="width:100%">${json}</textarea>
+        <div class="row" style="margin-top:8px;">
+          <button onclick="importSeq('merge')">Sloučit</button>
+          <button onclick="importSeq('replace')">Přepsat</button>
+        </div>
+      `);
+    }
+    function importSeq(mode) {
+      try {
+        const arr = JSON.parse(document.getElementById('seqJson').value);
+        if (!Array.isArray(arr)) return;
+        state.customSequence = mode === 'replace' ? arr : [...new Set([...state.customSequence, ...arr])];
+        localStorage.setItem('joga_custom_seq', JSON.stringify(state.customSequence));
+        closeModal(); render();
+      } catch (e) {}
+    }
+    function openQuoteImport() {
+      openModal('Import citátů (JSON)', `
+        <p class="muted">Formát: <code>[{"author":"Autor","text":"Citát"}]</code></p>
+        <textarea id="quoteJson" rows="6" style="width:100%">[]</textarea>
+        <button style="margin-top:8px;" onclick="importQuotes()">Načíst</button>
+      `);
+    }
+    function importQuotes() {
+      try {
+        const arr = JSON.parse(document.getElementById('quoteJson').value);
+        if (!Array.isArray(arr)) return;
+        state.customQuotes.push(...arr.filter(x => x && x.author && x.text));
+        localStorage.setItem('joga_custom_quotes', JSON.stringify(state.customQuotes));
+        closeModal(); render();
+      } catch (e) {}
+    }
+    function startTratka(sec) {
+      stopTratka();
+      playGong();
+      state.tratkaRemaining = sec;
+      const update = () => {
+        const el = document.getElementById('tratkaTime');
+        const m = String(Math.floor(state.tratkaRemaining / 60)).padStart(2, '0');
+        const s = String(state.tratkaRemaining % 60).padStart(2, '0');
+        if (el) el.textContent = `${m}:${s}`;
+      };
+      update();
+      state.tratkaTimer = setInterval(() => {
+        state.tratkaRemaining--;
+        update();
+        if (state.tratkaRemaining <= 0) {
+          stopTratka();
+          playGong();
+        }
+      }, 1000);
+    }
+    function stopTratka() {
+      if (state.tratkaTimer) clearInterval(state.tratkaTimer);
+      state.tratkaTimer = null;
+    }
+
+    // --- HLAVIČKA & HODINY ---
+    document.querySelectorAll('#tabBar button').forEach(btn => {
+      btn.onclick = () => { state.tab = btn.dataset.tab; render(); };
+    });
+    document.getElementById('gongBtn').onclick = playGong;
+    document.getElementById('themeBtn').onclick = () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('joga_theme', state.theme);
+      document.documentElement.setAttribute('data-theme', state.theme);
+    };
+    document.getElementById('langBtn').onclick = () => {
+      state.lang = state.lang === 'cs' ? 'en' : 'cs';
+      render();
+    };
+    setInterval(() => {
+      document.getElementById('liveClock').textContent = new Date().toLocaleString('cs-CZ');
+    }, 1000);
+
+    render();
+  </script>
+</body>
+</html>
