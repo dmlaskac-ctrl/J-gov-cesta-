@@ -882,11 +882,13 @@
     }
     function renderMat() {
       const a = state.matList[state.matIdx];
+      const guide = getAsanaGuide(a);
       document.getElementById('matCounter').textContent = `${state.matIdx+1} / ${state.matList.length}`;
       document.getElementById('matTitle').textContent = state.lang === 'cs' ? a.cs : a.en;
       document.getElementById('matSanskrit').textContent = a.sanskrit;
       document.getElementById('matSvg').innerHTML = silhouetteTemplate(a.t, a.id);
       document.getElementById('matDesc').textContent = a.d;
+      document.getElementById('matBreathHint').textContent = `Klouby/opora: ${guide.focusCs} • Úprava: ${guide.modCs}`;
       document.getElementById('matTimer').textContent = `00:${String(state.matSec).padStart(2,'0')}`;
       document.getElementById('matPauseBtn').textContent = state.matPaused ? 'Pokračovat' : 'Pauza';
     }
