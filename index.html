@@ -567,6 +567,172 @@
       savasana: { stepsCs: ['Lehni si na záda, uvolni celé tělo i dech.'], focusCs: 'Úplná relaxace.', modCs: 'Deka pod koleny.' }
     };
 
+    // --- DOPLNĚNÝ PODROBNÝ PRŮVODCE PRO 17 NOVÝCH ÁSAN ---
+    const EXTRA_ASANA_GUIDES = {
+      urdhvahastasana: {
+        stepsCs: [
+          'Začni ve stoji (Tádásana) s chodidly na šířku boků nebo u sebe.',
+          'S nádechem vytáhni paže předpažením nebo upažením vysoko vzhůru nad hlavu.',
+          'Dlaně směřují k sobě (nebo je spoj v modlitbě), ramena stáhni lehce dolů od uší.',
+          'Mírně podsaď kostrč, aby se neprohýbala bedra, a pohled směřuj vpřed či k dlaním.'
+        ],
+        focusCs: 'Protažení bočních linií trupu, stabilní nohy a aktivní střed těla.',
+        modCs: 'Pokud tě tahají ramena, drž paže mírně širší (do tvaru písmene V).'
+      },
+      uttanasana: {
+        stepsCs: [
+          'Postav se rovně, chodidla na šířku boků.',
+          'S výdechem se předkláněj vycházeje z kyčlí s rovnými zády.',
+          'Polož dlaně na podložku, kotníky, holeně nebo se chyť za protější lokty.',
+          'Uvolni hlavu, šíji a čelist; váhu přenes mírně dopředu na bříška chodidel.'
+        ],
+        focusCs: 'Hluboká flexe v kyčlích, protažení hamstringů a uvolnění zad.',
+        modCs: 'Výrazně pokrč kolena, aby se břicho mohlo opřít o stehna bez napětí v bedrech.'
+      },
+      ardhouttanasana: {
+        stepsCs: [
+          'Z hlubokého předklonu (Uttánásana) polož prsty na podložku před chodidla nebo dlaně na holeně.',
+          'S nádechem vytáhni temeno hlavy vpřed a narovnej záda rovnoběžně se zemí.',
+          'Stáhni ramena dozadu od uší a jemně zpevni střed těla.'
+        ],
+        focusCs: 'Prodloužená, rovná páteř a aktivní zádové svaly.',
+        modCs: 'Opři dlaně o jógové bloky nebo výše na stehna.'
+      },
+      phalakasana: {
+        stepsCs: [
+          'Polož dlaně pod ramena na šířku ramen, prsty doširoka roztažené.',
+          'Zakroč oběma nohama dozadu tak, aby tělo tvořilo jednu přímku od pat po temeno.',
+          'Zatlač dlaněmi do podložky (vyplň prostor mezi lopatkami) a pevně zapoj břicho i stehna.'
+        ],
+        focusCs: 'Stabilita středu těla, paží, ramen a hýždí bez propadu v bedrech.',
+        modCs: 'Polož kolena na podložku nebo přejdi na předloktí.'
+      },
+      virabhadrasanaIII: {
+        stepsCs: [
+          'Z postoje na jedné noze (např. z Vysokého výpadu) přenes váhu na přední chodidlo.',
+          'S výdechem nakláněj trup vpřed a zároveň zvedej zadní nohu dozadu do jedné přímky.',
+          'Kyčle drž rovnoběžně se zemí (zvednutý bok neotvírej do strany).',
+          'Paže natáhni vpřed podél uší, do stran nebo spoj dlaně u srdce.'
+        ],
+        focusCs: 'Rovnováha na jedné noze, aktivní hýždě, střed těla a stabilní kotník.',
+        modCs: 'Stojnou nohu nech mírně pokrčenou a ruce opři o bloky nebo o opěradlo židle.'
+      },
+      natarajasana: {
+        stepsCs: [
+          'Postav se rovně, přenes váhu na levou nohu a zafixuj pohled na jeden bod.',
+          'Pokrč pravé koleno a uchop pravou rukou zevnitř nárt nebo kotník.',
+          'S nádechem vytáhni levou paži vzhůru a s výdechem začni odtlačovat pravé chodidlo dozadu a nahoru.',
+          'Otevírej hrudník vpřed, kyčle drž co nejvíce rovně.'
+        ],
+        focusCs: 'Otevření hrudníku, předního stehna a ramen v rovnováze.',
+        modCs: 'Použij pásek kolem kotníku nebo se volnou rukou přidrž zdi.'
+      },
+      garudasana: {
+        stepsCs: [
+          'Postav se rovně, mírně pokrč kolena a přenes váhu na levou nohu.',
+          'Oviň pravé stehno přes levé a případně zahákni pravou špičku za levé lýtko.',
+          'Předpaž paže, přelož pravý loket pod levý a spoj předloktí i dlaně.',
+          'Zvedni lokty do výšky ramen a dýchej mezi lopatky.'
+        ],
+        focusCs: 'Stabilita nohou, protažení prostoru mezi lopatkami a soustředění.',
+        modCs: 'Opři špičku horní nohy o zem u stojného kotníku nebo jen obejmi svá ramena.'
+      },
+      ardhachandrasana: {
+        stepsCs: [
+          'Z pozice Trojúhelníku pokrč přední koleno a posuň spodní ruku asi 20–30 cm před chodidlo.',
+          'Přenes váhu na přední nohu a zvedni zadní nohu rovnoběžně se zemí.',
+          'Otevři boky i hrudník do strany a vytáhni horní paži kolmo vzhůru.',
+          'Pohled směřuj dolů do podložky pro jistotu nebo do strany.'
+        ],
+        focusCs: 'Otevřené kyčle v boční rovnováze, aktivní hýždě a střed těla.',
+        modCs: 'Spodní ruku opři o blok a cvič zády ke zdi pro dokonalou oporu.'
+      },
+      parivrttaardhachandra: {
+        stepsCs: [
+          'Začni v pozici Půlměsíce nebo ze stoje s předklonem a zvednutou zadní nohou.',
+          'Polož opačnou ruku (např. pravou ruku při stojné levé noze) pod rameno na zem či blok.',
+          'S výdechem rotuj hrudník ke stojné noze a vytáhni horní paži vzhůru.',
+          'Kyčle drž zavřené a vodorovné se zemí.'
+        ],
+        focusCs: 'Rotace hrudní páteře v kombinaci s balancem na jedné noze.',
+        modCs: 'Použij vyšší blok pod spodní ruku a pohled nech směřovat dolů.'
+      },
+      malasana: {
+        stepsCs: [
+          'Postav chodidla o něco šířeji než je šířka boků, špičky mírně vytočené ven.',
+          'S výdechem pokrč kolena a klesni pánví do hlubokého dřepu.',
+          'Opři lokty o vnitřní stranu kolen, spoj dlaně před hrudníkem a napřim záda.'
+        ],
+        focusCs: 'Otevření kyčlí, uvolnění beder a protažení kotníků.',
+        modCs: 'Podlož paty srolovanou dekou nebo si sedni na nízký blok.'
+      },
+      kakasana: {
+        stepsCs: [
+          'Přejdi do nízkého dřepu, dlaně polož na zem na šířku ramen.',
+          'Pokrč lokty a opři kolena o vnější stranu nadloktí.',
+          'Přenášej váhu plynule vpřed, pohled drž před rukama a postupně zvedej chodidla ze země.'
+        ],
+        focusCs: 'Síla paží, ramen a hlubokého středu těla.',
+        modCs: 'Zvedej střídavě jen jednu nohu nebo si polož polštář před obličej.'
+      },
+      parsvabakasana: {
+        stepsCs: [
+          'Začni v dřepu s koleny u sebe a vytoč trup hluboko do strany.',
+          'Polož dlaně na podložku vedle boku na šířku ramen.',
+          'Opři vnější stranu stehna o zadní stranu lokte/paže, nakloň váhu vpřed a zvedni nohy.'
+        ],
+        focusCs: 'Hluboká rotace trupu spojená s balancem na rukou.',
+        modCs: 'Nech špičky lehce na zemi nebo na bloku, než najdeš těžiště.'
+      },
+      astavakrasana: {
+        stepsCs: [
+          'V sedu zavěs jednu nohu přes stejnostranné rameno co nejvýše.',
+          'Polož dlaně na podložku a zaklesni druhou nohu v kotníku přes první.',
+          'S nádechem zvedni pánev, s výdechem pokrč lokty jako do čaturangy a natáhni obě nohy do strany.'
+        ],
+        focusCs: 'Síla horní poloviny těla, flexibilita kyčlí a rotace.',
+        modCs: 'Trénuj nejdříve samostatné zvednutí pánve bez natahování nohou.'
+      },
+      ardhanavasana: {
+        stepsCs: [
+          'Z pozice Loďky (Návásana) sniž trup i natažené nohy blíže k podložce.',
+          'Bedra drž pevně přitisknutá k zemi, lopatky a paty těsně nad podložkou.',
+          'Ruce natáhni vpřed nebo je propleť za hlavou a klidně dýchej.'
+        ],
+        focusCs: 'Intenzivní posílení hlubokého břišního korzetu.',
+        modCs: 'Pokrč kolena nebo drž nohy výše, aby se nezvedala bedra.'
+      },
+      makarasana: {
+        stepsCs: [
+          'Lehni si na břicho, chodidla mírně od sebe, paty vytočené dovnitř nebo špičky ven.',
+          'Pokrč lokty, slož předloktí pod hlavu a polož na ně čelo nebo tvář.',
+          'Uvolni bedra, hýždě i ramena a vnímej klidný pohyb břicha proti podložce.'
+        ],
+        focusCs: 'Regenerace zad a hluboké zklidnění dechu.',
+        modCs: 'Pokud cítíš tlak v bedrech, podlož pánev tenkou dekou.'
+      },
+      anandabalasana: {
+        stepsCs: [
+          'Lehni si na záda, přitáhni kolena k hrudníku a pak je otevři do stran.',
+          'Uchop vnější hrany chodidel (nebo kotníky/lýtka) a nasměruj chodidla ke stropu.',
+          'Snaž se udržet křížovou kost a ramena na podložce; můžeš se jemně pohupovat ze strany na stranu.'
+        ],
+        focusCs: 'Otevření kyčlí a uvolnění bederní páteře.',
+        modCs: 'Použij pásek kolem chodidel nebo se drž pod koleny.'
+      },
+      viparitakarani: {
+        stepsCs: [
+          'Posaď se bokem těsně ke zdi, pak se přetoč na záda a vyhoď nohy kolmo vzhůru po zdi.',
+          'Paže polož volně do stran dlaněmi vzhůru, ramena uvolni.',
+          'Zavři oči a zůstaň v pasivní regeneraci 3–10 minut.'
+        ],
+        focusCs: 'Odpočinek pro nohy, zklidnění tepu a nervového systému.',
+        modCs: 'Pokud tě tahají hamstringy, posuň hýždě o kousek dál od zdi.'
+      }
+    };
+
+    Object.assign(ASANA_GUIDES, EXTRA_ASANA_GUIDES);
+
     function getAsanaGuide(a) {
       if (ASANA_GUIDES[a.id]) return ASANA_GUIDES[a.id];
       const presets = {
